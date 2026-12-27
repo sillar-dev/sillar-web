@@ -1,5 +1,7 @@
 import data from "../content/stones.json";
 import { parts } from "../content/parts";
+import { Fold } from "./fold";
+import { Lift } from "./lift";
 import { REPO, type Copy } from "../content/copy";
 
 const lines = new Map(data.stones as [string, number][]);
@@ -82,6 +84,8 @@ export function Wall({ copy }: { copy: Copy }) {
           </section>
         );
       })}
+      <Lift />
+      <Fold open={copy.wholeWall(number.format(crates))} close={copy.lessWall} />
     </div>
   );
 }

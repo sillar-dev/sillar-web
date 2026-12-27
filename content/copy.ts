@@ -15,6 +15,8 @@ export type Copy = {
   readCode: string;
   seeAll: (n: number) => string;
   seeFewer: string;
+  wholeWall: (n: string) => string;
+  lessWall: string;
   partSum: (crates: string, lines: string) => string;
   wallNote: (crates: string, lines: string, commit: string, date: string) => string;
   pages: { heading: string; text: string; items: { file: string; alt: string; caption: string }[] };
@@ -40,6 +42,8 @@ export const en: Copy = {
   readCode: "Read its code",
   seeAll: (n) => `See all ${n}`,
   seeFewer: "See fewer",
+  wholeWall: (n) => `See the whole wall: ${n} stones`,
+  lessWall: "Fold the wall",
   partSum: (crates, lines) => `${crates} stones, ${lines} lines`,
   wallNote: (crates, lines, commit, date) => `Every stone is one of Sillar’s ${crates} crates, and the number cut into it is its lines of Rust: ${lines} in all, tests included. Press a stone to see what it does. Counted at commit ${commit}, ${date}.`,
   pages: {
@@ -110,6 +114,8 @@ export const es: Copy = {
   readCode: "Ver su código",
   seeAll: (n) => `Ver las ${n}`,
   seeFewer: "Ver menos",
+  wholeWall: (n) => `Ver el muro entero: ${n} piedras`,
+  lessWall: "Recoger el muro",
   partSum: (crates, lines) => `${crates} piedras, ${lines} líneas`,
   wallNote: (crates, lines, commit, date) => `Cada piedra es uno de los ${crates} crates de Sillar y lleva grabadas sus líneas de Rust: ${lines} en total, pruebas incluidas. Pulsa una piedra para ver qué hace. Contadas en el commit ${commit}, ${date}.`,
   pages: {

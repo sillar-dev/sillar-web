@@ -35,9 +35,18 @@ nav a:hover { text-decoration: underline; }
 .plain { background: none; color: var(--ink); }
 
 /* The wall: smooth pale stone with thin, straight joints, and a grain so fine that it only takes the shine away. */
-.wall { --joint: light-dark(#a9a294, #0a121d); --cut: light-dark(#1b2530, #e8edf2);
+.wall { --foot: light-dark(#1b2530, #0a121d); --joint: light-dark(#a9a294, #0a121d); --cut: light-dark(#1b2530, #e8edf2);
   --s0: light-dark(#ece7dd, #263443); --s1: light-dark(#e4ded2, #2b3a4a); --s2: light-dark(#dcd5c7, #223040); --s3: light-dark(#f1ede5, #30404f); --s4: light-dark(#e8e1d3, #283847);
   color: var(--cut); margin-block-start: 36px; }
+/* Folded, the wall shows only its top. It unfolds with the button, or when the keyboard reaches one of its stones. */
+.wall { position: relative; }
+.wall:not(:has(.whole input:checked, .stone:focus-visible, .more :focus-visible)) { max-height: 520px; overflow: clip; }
+.wall:not(:has(.whole input:checked, .stone:focus-visible, .more :focus-visible)) .whole { position: absolute; inset: auto 0 0; }
+.whole { position: sticky; inset-block-end: 0; display: grid; justify-content: center; padding-block: 14px; background: var(--foot); }
+.whole input { position: absolute; opacity: 0; }
+.whole span { padding: 12px 22px; border-radius: 4px; background: #fff; color: #12202e; font-size: 18px; font-weight: 700; cursor: pointer; }
+.whole input:focus-visible ~ span { outline: 3px solid var(--ochre); outline-offset: 3px; }
+.whole input:checked + span, .whole input:not(:checked) ~ span:last-child { display: none; }
 .part { display: grid; grid-template-columns: 218px minmax(0, 1fr); gap: 2px; padding: 2px 0 0; background: var(--joint); }
 .part + .part { padding-block-start: 2px; }
 .stone { background: var(--s0) url(/stone.webp); }
@@ -58,11 +67,14 @@ nav a:hover { text-decoration: underline; }
 .stone:focus-visible { outline-offset: -5px; }
 .t1 { background-color: var(--s1); } .t2 { background-color: var(--s2); } .t3 { background-color: var(--s3); } .t4 { background-color: var(--s4); }
 .card {
-  width: min(340px, calc(100vw - 32px)); padding: 16px 18px; border: 1px solid var(--rule); border-radius: 8px;
+  width: min(340px, calc(100vw - 24px)); padding: 16px 18px; border: 1px solid var(--rule); border-radius: 8px;
   background: var(--paper); color: var(--ink); box-shadow: 0 8px 28px #00000059;
 }
 .card p { margin-block: 6px; }
-@media (min-width: 761px) { @supports (position-area: top) { .card { inset: auto; margin: 6px; position-area: top; position-try-fallbacks: flip-block, flip-inline; } } }
+.card { translate: 0 var(--up, 0); }
+.card:popover-open { animation: lift 0.24s cubic-bezier(0.2, 0.9, 0.3, 1.15); }
+@keyframes lift { from { opacity: 0; transform: scale(0.5); } }
+@media (prefers-reduced-motion: reduce) { .card:popover-open { animation: none; } }
 @media (min-width: 1100px) {
   .wall { margin-block-start: -170px; }
   .hero { position: relative; z-index: 1; pointer-events: none; }
@@ -84,12 +96,11 @@ nav a:hover { text-decoration: underline; }
   .more:focus-within { outline: 3px solid #1d1003; outline-offset: 2px; border-radius: 5px; }
   .more input:checked + span, .more input:not(:checked) ~ span:last-child { display: none; }
   .stone { min-height: 52px; max-width: 100%; }
-  .stone.top { min-width: 148px; min-height: 84px; padding: 10px 13px 12px; }
+  .stone.top { min-width: 130px; flex-basis: calc(50% - 24px) !important; min-height: 84px; padding: 10px 13px 12px; }
   .stone.top b { font-size: 19px; }
   .stone.top span, .stone.top i { display: block; font-size: 15px; }
   .stone.big:not(.top) i { display: none; }
   .part:not(:has(input:checked)) .stone:not(.top) { display: none; }
-  .card { inset: auto 16px 16px; width: auto; margin: 0; font-size: 18px; }
   .note { padding-block: 18px; }
 }
 .note { background: light-dark(#1b2530, #0a121d); color: #fff; padding-block: 16px; font-size: 16px; }

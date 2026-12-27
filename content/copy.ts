@@ -11,7 +11,11 @@ export type Copy = {
   source: string;
   buildIt: string;
   lines: string;
-  wallLabel: (crates: string, lines: string) => string;
+  ofTotal: string;
+  readCode: string;
+  seeAll: (n: number) => string;
+  seeFewer: string;
+  partSum: (crates: string, lines: string) => string;
   wallNote: (crates: string, lines: string, commit: string, date: string) => string;
   pages: { heading: string; text: string; items: { file: string; alt: string; caption: string }[] };
   state: { heading: string; text: string; works: string; worksItems: [string, string][]; missing: string; missingItems: [string, string][] };
@@ -32,8 +36,12 @@ export const en: Copy = {
   source: "Source on GitHub",
   buildIt: "Build it yourself",
   lines: "lines",
-  wallLabel: (crates, lines) => `A stone wall still being built. Each stone is one of the ${crates} crates of Sillar, ${lines} lines of Rust in all.`,
-  wallNote: (crates, lines, commit, date) => `Every stone is one of Sillar’s ${crates} crates, as large as its share of ${lines} lines of Rust, tests included. Counted at commit ${commit}, ${date}.`,
+  ofTotal: "of the total",
+  readCode: "Read its code",
+  seeAll: (n) => `See all ${n}`,
+  seeFewer: "See fewer",
+  partSum: (crates, lines) => `${crates} stones, ${lines} lines`,
+  wallNote: (crates, lines, commit, date) => `Every stone is one of Sillar’s ${crates} crates, and the number cut into it is its lines of Rust: ${lines} in all, tests included. Press a stone to see what it does. Counted at commit ${commit}, ${date}.`,
   pages: {
     heading: "It opens the web as it is",
     text: "Screenshots of the Sillar window, taken on 21 December 2026.",
@@ -98,8 +106,12 @@ export const es: Copy = {
   source: "Código en GitHub",
   buildIt: "Compílalo tú",
   lines: "líneas",
-  wallLabel: (crates, lines) => `Un muro de piedra a medio levantar. Cada piedra es uno de los ${crates} crates de Sillar, con ${lines} líneas de Rust en total.`,
-  wallNote: (crates, lines, commit, date) => `Cada piedra es uno de los ${crates} crates de Sillar, tan grande como su parte de las ${lines} líneas de Rust, pruebas incluidas. Contadas en el commit ${commit}, ${date}.`,
+  ofTotal: "del total",
+  readCode: "Ver su código",
+  seeAll: (n) => `Ver las ${n}`,
+  seeFewer: "Ver menos",
+  partSum: (crates, lines) => `${crates} piedras, ${lines} líneas`,
+  wallNote: (crates, lines, commit, date) => `Cada piedra es uno de los ${crates} crates de Sillar y lleva grabadas sus líneas de Rust: ${lines} en total, pruebas incluidas. Pulsa una piedra para ver qué hace. Contadas en el commit ${commit}, ${date}.`,
   pages: {
     heading: "Abre la web tal como es",
     text: "Capturas de la ventana de Sillar, hechas el 21 de diciembre de 2026.",

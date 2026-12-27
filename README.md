@@ -4,7 +4,7 @@ The website of [Sillar](https://github.com/sillar-dev/Sillar), a web browser wri
 English at `/`, Spanish at `/es`.
 
 - Texts: `content/copy.ts`. Both languages have the same shape, so a missing text does not compile.
-- The wall on the front page: `content/stones.json`, real line counts. Refresh it with
+- The wall on the front page: what each crate does in `content/parts.ts`, real line counts in `content/stones.json`. Refresh them with
   `node scripts/update-stones.mjs PATH_TO_SILLAR`.
 - No cookies, no analytics and nothing loaded from other sites. The typeface is downloaded when the site is built.
 

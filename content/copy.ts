@@ -1,0 +1,154 @@
+export const REPO = "https://github.com/sillar-dev/Sillar";
+
+export type Copy = {
+  lang: "en" | "es";
+  title: string;
+  description: string;
+  other: { href: string; lang: string; label: string };
+  nav: { pages: string; state: string; how: string; build: string };
+  heading: string;
+  intro: string;
+  source: string;
+  buildIt: string;
+  lines: string;
+  wallLabel: (crates: string, lines: string) => string;
+  wallNote: (crates: string, lines: string, commit: string, date: string) => string;
+  pages: { heading: string; text: string; items: { file: string; alt: string; caption: string }[] };
+  state: { heading: string; text: string; works: string; worksItems: [string, string][]; missing: string; missingItems: [string, string][] };
+  how: { heading: string; paragraphs: string[]; name: string };
+  privacy: { heading: string; items: [string, string][] };
+  build: { heading: string; text: string; needs: string };
+  footer: { license: string; site: string };
+};
+
+export const en: Copy = {
+  lang: "en",
+  title: "Sillar: a web browser written from scratch in Rust",
+  description: "Its own HTML, CSS and JavaScript engines, networking, graphics and interface, with no third-party crates. Free software, in early development.",
+  other: { href: "/es", lang: "es", label: "Español" },
+  nav: { pages: "Real pages", state: "What works", how: "How it is built", build: "Build it" },
+  heading: "A web browser written from scratch in Rust",
+  intro: "Its own HTML, CSS and JavaScript engines, its own networking, graphics and interface. Not a Chromium shell, and not one third-party crate. It is early: it opens real websites, but it is not ready for daily use.",
+  source: "Source on GitHub",
+  buildIt: "Build it yourself",
+  lines: "lines",
+  wallLabel: (crates, lines) => `A stone wall still being built. Each stone is one of the ${crates} crates of Sillar, ${lines} lines of Rust in all.`,
+  wallNote: (crates, lines, commit, date) => `Every stone is one of Sillar’s ${crates} crates, as large as its share of ${lines} lines of Rust, tests included. Counted at commit ${commit}, ${date}.`,
+  pages: {
+    heading: "It opens the web as it is",
+    text: "Screenshots of the Sillar window, taken on 21 December 2026.",
+    items: [
+      { file: "wikipedia", alt: "The Wikipedia article about Rust in the Sillar window", caption: "Wikipedia" },
+      { file: "todomvc", alt: "The React version of TodoMVC in the Sillar window, with two tasks done and “Ship a browser” still pending", caption: "TodoMVC, in React" },
+      { file: "docs-rs", alt: "The docs.rs page of the serde crate in the Sillar window", caption: "docs.rs" },
+    ],
+  },
+  state: {
+    heading: "What works, and what does not yet",
+    text: "Sillar has had no external security audit. Do not trust it with anything you care about.",
+    works: "Works today",
+    worksItems: [
+      ["JavaScript and WebAssembly", "A bytecode virtual machine with its own garbage collector, and an interpreter for WebAssembly."],
+      ["Modern CSS", "Grid, flexbox, cascade layers, container queries, view transitions."],
+      ["Graphics", "Canvas, SVG and WebGL 1 and 2, composed in a separate GPU process."],
+      ["Media", "Our own decoders for VP9, Opus, FLAC, Vorbis and MP3, and for AV1 still images."],
+      ["The browser around it", "Tabs, profiles, incognito, downloads, passwords, passkeys and a PDF viewer."],
+    ],
+    missing: "Not yet",
+    missingItems: [
+      ["Other systems", "It runs on Windows 11. Linux is in progress."],
+      ["Speed in heavy apps", "JavaScript is interpreted, with no JIT, so large web apps are slower than in Chrome."],
+      ["Protected video", "No DRM, so no Netflix."],
+      ["Calls, extensions and screen readers", "No video calls, no extensions and no accessibility tree."],
+      ["Full independence from Windows", "It still decodes H.264, HEVC and AAC, handles TLS and certificates, and compiles shaders for us."],
+    ],
+  },
+  how: {
+    heading: "One person directs. AI agents write the code.",
+    paragraphs: [
+      "Sillar is also an experiment: how far can AI agents get with something as large as a browser? The first commit is from 15 December 2026.",
+      "A person sets the goals, the rules and every decision that matters. The agents write the code, the tests and the documentation. The size of each piece, its memory and the few places where unsafe code may live are checked by a tool in the repository.",
+    ],
+    name: "A sillar is a block of stone cut square to fit the next one. Ashlar, in English.",
+  },
+  privacy: {
+    heading: "Private by default",
+    items: [
+      ["No telemetry", "The browser does not report what you do to us or to anyone else."],
+      ["Third-party cookies blocked", "From the first run, with nothing to configure."],
+      ["Each site in its own process", "Pages run inside a sandbox, apart from each other and from your files."],
+    ],
+  },
+  build: {
+    heading: "Build it yourself",
+    text: "There is no download yet. For now, Sillar is for people who are happy to compile it.",
+    needs: "You need Windows 11, stable Rust and the Visual Studio Build Tools.",
+  },
+  footer: { license: "Free software under the GNU GPL, version 3.", site: "This site sets no cookies and loads nothing from other sites." },
+};
+
+export const es: Copy = {
+  lang: "es",
+  title: "Sillar: un navegador web escrito desde cero en Rust",
+  description: "Motores propios de HTML, CSS y JavaScript, red, gráficos e interfaz propios, sin bibliotecas de terceros. Software libre, en una fase temprana.",
+  other: { href: "/", lang: "en", label: "English" },
+  nav: { pages: "Páginas reales", state: "Qué funciona", how: "Cómo se hace", build: "Compílalo" },
+  heading: "Un navegador web escrito desde cero en Rust",
+  intro: "Motores propios de HTML, CSS y JavaScript; red, gráficos e interfaz propios. No es Chromium con otra cara, y no usa ni una biblioteca de terceros. Está en una fase temprana: abre webs reales, pero no está listo para el día a día.",
+  source: "Código en GitHub",
+  buildIt: "Compílalo tú",
+  lines: "líneas",
+  wallLabel: (crates, lines) => `Un muro de piedra a medio levantar. Cada piedra es uno de los ${crates} crates de Sillar, con ${lines} líneas de Rust en total.`,
+  wallNote: (crates, lines, commit, date) => `Cada piedra es uno de los ${crates} crates de Sillar, tan grande como su parte de las ${lines} líneas de Rust, pruebas incluidas. Contadas en el commit ${commit}, ${date}.`,
+  pages: {
+    heading: "Abre la web tal como es",
+    text: "Capturas de la ventana de Sillar, hechas el 21 de diciembre de 2026.",
+    items: [
+      { file: "wikipedia", alt: "El artículo de Wikipedia sobre Rust en la ventana de Sillar", caption: "Wikipedia" },
+      { file: "todomvc", alt: "La versión en React de TodoMVC en la ventana de Sillar, con dos tareas hechas y «Ship a browser» pendiente", caption: "TodoMVC, en React" },
+      { file: "docs-rs", alt: "La página de docs.rs del crate serde en la ventana de Sillar", caption: "docs.rs" },
+    ],
+  },
+  state: {
+    heading: "Qué funciona y qué no, todavía",
+    text: "Sillar no ha pasado ninguna auditoría de seguridad externa. No le confíes nada que te importe.",
+    works: "Ya funciona",
+    worksItems: [
+      ["JavaScript y WebAssembly", "Una máquina virtual con su propio recolector de memoria y un intérprete de WebAssembly."],
+      ["CSS moderno", "Grid, flexbox, capas, consultas de contenedor y transiciones de vista."],
+      ["Gráficos", "Canvas, SVG y WebGL 1 y 2, compuestos en un proceso de GPU aparte."],
+      ["Audio y vídeo", "Decodificadores propios de VP9, Opus, FLAC, Vorbis y MP3, y de imágenes AV1."],
+      ["El navegador que lo rodea", "Pestañas, perfiles, incógnito, descargas, contraseñas, passkeys y visor de PDF."],
+    ],
+    missing: "Todavía no",
+    missingItems: [
+      ["Otros sistemas", "Funciona en Windows 11. Linux está en marcha."],
+      ["Velocidad en webs pesadas", "JavaScript se interpreta, sin JIT: las aplicaciones grandes van más lentas que en Chrome."],
+      ["Vídeo protegido", "No hay DRM, así que no hay Netflix."],
+      ["Llamadas, extensiones y lectores de pantalla", "Sin videollamadas, sin extensiones y sin árbol de accesibilidad."],
+      ["Independencia total de Windows", "Aún decodifica H.264, HEVC y AAC, se ocupa de TLS y los certificados, y compila los shaders."],
+    ],
+  },
+  how: {
+    heading: "Una persona dirige. Agentes de IA escriben el código.",
+    paragraphs: [
+      "Sillar es también un experimento: ¿hasta dónde llegan los agentes de IA con algo tan grande como un navegador? El primer commit es del 15 de diciembre de 2026.",
+      "Una persona marca los objetivos, las reglas y las decisiones importantes. Los agentes escriben el código, las pruebas y la documentación. Una herramienta del repositorio comprueba el tamaño de cada pieza, su memoria y los pocos sitios donde puede haber código unsafe.",
+    ],
+    name: "Un sillar es un bloque de piedra labrado para encajar con el siguiente.",
+  },
+  privacy: {
+    heading: "Privado de serie",
+    items: [
+      ["Sin telemetría", "El navegador no cuenta lo que haces, ni a nosotros ni a nadie."],
+      ["Cookies de terceros bloqueadas", "Desde el primer arranque, sin configurar nada."],
+      ["Cada sitio en su proceso", "Las páginas corren aisladas entre sí y de tus archivos."],
+    ],
+  },
+  build: {
+    heading: "Compílalo tú",
+    text: "Todavía no hay descarga. De momento, Sillar es para quien no tenga problema en compilarlo.",
+    needs: "Hacen falta Windows 11, Rust estable y las Visual Studio Build Tools.",
+  },
+  footer: { license: "Software libre con licencia GNU GPL, versión 3.", site: "Esta web no usa cookies ni carga nada de otros sitios." },
+};

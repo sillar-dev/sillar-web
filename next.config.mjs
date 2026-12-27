@@ -8,6 +8,8 @@ const csp = [
 export default {
   output: "standalone",
   poweredByHeader: false,
+  // One address for the site: www only sends the visitor to the same page without it.
+  redirects: async () => [{ source: "/:path*", has: [{ type: "host", value: "www.sillar.dev" }], destination: "https://sillar.dev/:path*", permanent: true }],
   headers: async () => [{
     source: "/:path*",
     headers: [

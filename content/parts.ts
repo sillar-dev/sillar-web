@@ -12,6 +12,10 @@ export const parts: { id: string; title: Both; text: Both; crates: Record<string
       strings: ["The texts of the interface, in English and Spanish", "Los textos de la interfaz, en inglés y español"],
       print: ["Turns printed pages into a PDF", "Convierte las páginas impresas en un PDF"],
       xtask: ["Project tools: checks, test levels and size limits", "Herramientas del proyecto: comprobaciones, niveles de prueba y límites de tamaño"],
+      a11y: ["The model screen readers would use to read a page. Not connected yet", "El modelo con el que un lector de pantalla leería una página. Todavía sin conectar"],
+      instance: ["One browser per profile: a second start passes its request to the open one", "Un solo navegador por perfil: un segundo arranque pasa su petición al abierto"],
+      update: ["The format and checks of signed updates. No trusted key yet, so none is accepted", "Formato y comprobación de actualizaciones firmadas. Sin claves de confianza, no acepta ninguna"],
+      updater: ["Looks for new versions once a day, but not yet: no trusted keys. Not on Linux", "Busca nuevas versiones una vez al día, pero todavía no: no hay claves de confianza. No está en Linux"],
     },
   },
   {
@@ -59,6 +63,7 @@ export const parts: { id: string; title: Both; text: Both; crates: Record<string
       "webapi-files": ["The files chosen in a form", "Los archivos elegidos en un formulario"],
       "webapi-internals": ["Internals and states of custom elements", "Interior y estados de los elementos personalizados"],
       "webapi-view-transition": ["View transitions for scripts", "Transiciones de vista para los scripts"],
+      "webapi-editcontext": ["Lets an element that draws its own editor receive what the user types", "Permite que un elemento con editor propio reciba lo que escribe el usuario"],
     },
   },
   {
@@ -106,6 +111,7 @@ export const parts: { id: string; title: Both; text: Both; crates: Record<string
       "engine-svg": ["SVG drawn inside a page", "SVG dibujado dentro de una página"],
       "engine-highlight": ["Text marked by scripts", "Texto resaltado por los scripts"],
       pool: ["Threads that decode away from the page", "Hilos que decodifican fuera de la página"],
+      corners: ["The math of boxes with custom-shaped corners, shared by style, layout and painting", "Las cuentas de las cajas con esquinas de forma propia, para estilo, maquetación y pintado"],
     },
   },
   {
@@ -137,6 +143,7 @@ export const parts: { id: string; title: Both; text: Both; crates: Record<string
       vp8: ["VP8 decoder, for WebP and video", "Decodificador de VP8, para WebP y vídeo"],
       capture: ["Who may use the camera and microphone", "Quién puede usar la cámara y el micrófono"],
       captureproc: ["The isolated camera and microphone process", "El proceso aislado de cámara y micrófono"],
+      pulse: ["Plays sound through the Linux sound server only. It never records", "Reproduce sonido solo a través del servidor de sonido de Linux. Nunca graba"],
     },
   },
   {
@@ -160,6 +167,7 @@ export const parts: { id: string; title: Both; text: Both; crates: Record<string
       "host-base": ["What starting and attending processes have in common", "Lo común a arrancar y atender procesos"],
       files: ["The files you choose for a page", "Los archivos que eliges para una página"],
       fswrite: ["Writes to the files you allowed", "Escribe en los archivos que has permitido"],
+      replace: ["Rewrites the profile’s files whole, without losing new data or overwriting what it can’t read", "Reescribe los archivos del perfil enteros, sin perder datos nuevos ni pisar lo que no puede leer"],
     },
   },
   {
@@ -172,6 +180,7 @@ export const parts: { id: string; title: Both; text: Both; crates: Record<string
       url: ["Addresses, and where a site begins and ends", "Direcciones, y dónde empieza y acaba un sitio"],
       tls: ["Our own TLS 1.3, not switched on yet", "Nuestro TLS 1.3, todavía sin activar"],
       headerpolicy: ["The rules a site sends in its headers", "Las reglas que manda un sitio en sus cabeceras"],
+      nettiming: ["How long each download took and how big it was, if the site lets a page read it", "Cuánto tardó cada descarga y cuánto pesó, si el sitio deja que una página lo lea"],
     },
   },
   {
@@ -185,6 +194,12 @@ export const parts: { id: string; title: Both; text: Both; crates: Record<string
       "sys-capture": ["Camera and microphone", "Cámara y micrófono"],
       "sys-devices": ["Voices, location, sensors, gamepads and passkeys", "Voces, ubicación, sensores, mandos y llaves de acceso"],
       "sys-jail": ["Locks up the processes that run pages on Linux", "Encierra en Linux los procesos que ejecutan páginas"],
+      "sys-a11y": ["Lets Windows screen readers read the window. Not connected yet, nor tested with any reader", "Deja que los lectores de pantalla de Windows lean la ventana. Sin conectar y sin probar con ninguno"],
+      dbus: ["Talks to the Linux desktop: dark theme, keeping the computer awake, file dialogs", "Habla con el escritorio de Linux: tema oscuro, mantener el equipo despierto, diálogos de archivos"],
+      desktop: ["The Linux desktop pieces: its sockets, settings files and file dialogs. Linux only", "Piezas del escritorio de Linux: sus conexiones, ajustes y diálogos de archivos. Solo en Linux"],
+      wayland: ["The window side of Wayland, the Linux display system: windows, input and clipboard", "La parte de ventanas de Wayland, el sistema gráfico de Linux: ventanas, entrada y portapapeles"],
+      xkb: ["Reads Linux keyboard layouts, so each key types the right character", "Lee las distribuciones de teclado de Linux, para que cada tecla escriba el carácter que toca"],
+      zoneinfo: ["Reads time zone files to work out the local hour. The zone folder is read on Linux only", "Lee los archivos de husos horarios para calcular la hora local. La carpeta de husos, solo en Linux"],
     },
   },
 ];

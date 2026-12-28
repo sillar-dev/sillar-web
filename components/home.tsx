@@ -11,6 +11,9 @@ function List({ items }: { items: [string, string][] }) {
   );
 }
 
+// The comments keep Cloudflare from hiding the address behind a script of its own.
+const MAIL = `<!--email_off--><a href="mailto:${CONTACT}">${CONTACT}</a><!--/email_off-->`;
+
 export function Home({ copy }: { copy: Copy }) {
   const number = new Intl.NumberFormat(copy.lang);
   const day = new Intl.DateTimeFormat(copy.lang === "en" ? "en-GB" : "es", { dateStyle: "long", timeZone: "UTC" }).format(new Date(date));
@@ -76,7 +79,7 @@ export function Home({ copy }: { copy: Copy }) {
       <footer className="band">
         <p>© 2026 sillar-dev. {copy.footer.license}</p>
         <p>{copy.footer.site}</p>
-        <p>{copy.footer.contact} <a href={`mailto:${CONTACT}`}>{CONTACT}</a></p>
+        <p>{copy.footer.contact} <span dangerouslySetInnerHTML={{ __html: MAIL }} /></p>
         <p><a href={REPO}>GitHub</a> <a href={copy.other.href} hrefLang={copy.other.lang} lang={copy.other.lang}>{copy.other.label}</a></p>
       </footer>
     </>

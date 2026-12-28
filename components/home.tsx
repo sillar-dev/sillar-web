@@ -1,4 +1,4 @@
-import { REPO, type Copy } from "../content/copy";
+import { CONTACT, REPO, type Copy } from "../content/copy";
 import { Wall, commit, crates, date, total } from "./wall";
 
 function List({ items }: { items: [string, string][] }) {
@@ -76,6 +76,7 @@ export function Home({ copy }: { copy: Copy }) {
       <footer className="band">
         <p>© 2026 sillar-dev. {copy.footer.license}</p>
         <p>{copy.footer.site}</p>
+        <p>{copy.footer.contact} <a href={`mailto:${CONTACT}`}>{CONTACT}</a></p>
         <p><a href={REPO}>GitHub</a> <a href={copy.other.href} hrefLang={copy.other.lang} lang={copy.other.lang}>{copy.other.label}</a></p>
       </footer>
     </>

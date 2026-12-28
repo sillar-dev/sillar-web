@@ -1,4 +1,5 @@
 export const REPO = "https://github.com/sillar-dev/Sillar";
+export const CONTACT = "support@sillar.dev";
 
 export type Copy = {
   lang: "en" | "es";
@@ -24,7 +25,7 @@ export type Copy = {
   how: { heading: string; paragraphs: string[]; name: string };
   privacy: { heading: string; items: [string, string][] };
   build: { heading: string; text: string; needs: string };
-  footer: { license: string; site: string };
+  footer: { license: string; site: string; contact: string };
 };
 
 export const en: Copy = {
@@ -96,7 +97,7 @@ export const en: Copy = {
     text: "There is no download yet. For now, Sillar is for people who are happy to compile it.",
     needs: "You need Windows 11, stable Rust and the Visual Studio Build Tools.",
   },
-  footer: { license: "Free software under the GNU GPL, version 3.", site: "This site sets no cookies and loads nothing from other sites." },
+  footer: { license: "Free software under the GNU GPL, version 3.", site: "This site sets no cookies and loads nothing from other sites.", contact: "Questions, or a security problem to report in private:" },
 };
 
 export const es: Copy = {
@@ -168,5 +169,5 @@ export const es: Copy = {
     text: "Todavía no hay descarga. De momento, Sillar es para quien no tenga problema en compilarlo.",
     needs: "Hacen falta Windows 11, Rust estable y las Visual Studio Build Tools.",
   },
-  footer: { license: "Software libre con licencia GNU GPL, versión 3.", site: "Esta web no usa cookies ni carga nada de otros sitios." },
+  footer: { license: "Software libre con licencia GNU GPL, versión 3.", site: "Esta web no usa cookies ni carga nada de otros sitios.", contact: "Dudas, o avisos privados de un fallo de seguridad:" },
 };

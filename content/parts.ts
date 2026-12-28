@@ -8,6 +8,7 @@ export const parts: { id: string; title: Both; text: Both; crates: Record<string
     crates: {
       browser: ["Windows, tabs, menus, settings and the start of every process", "Ventanas, pestañas, menús, ajustes y arranque de todos los procesos"],
       profile: ["Your profile on disk: encrypted files, passwords and downloads", "Tu perfil en el disco: archivos cifrados, contraseñas y descargas"],
+      setup: ["Installs Sillar on Windows for one user, and removes it", "Instala Sillar en Windows para un solo usuario, y lo quita"],
       strings: ["The texts of the interface, in English and Spanish", "Los textos de la interfaz, en inglés y español"],
       print: ["Turns printed pages into a PDF", "Convierte las páginas impresas en un PDF"],
       xtask: ["Project tools: checks, test levels and size limits", "Herramientas del proyecto: comprobaciones, niveles de prueba y límites de tamaño"],
@@ -19,6 +20,8 @@ export const parts: { id: string; title: Both; text: Both; crates: Record<string
     crates: {
       webapi: ["Joins every API below into window and the workers", "Une todas las demás en window y en los workers"],
       "webapi-core": ["The DOM, events and workers as scripts see them", "El DOM, los eventos y los workers tal como los ven los scripts"],
+      "webapi-scripts": ["Loads and runs scripts, modules and workers", "Carga y ejecuta scripts, módulos y workers"],
+      "webapi-window": ["location, navigator, screen, the console and dialogs", "location, navigator, screen, la consola y los diálogos"],
       "webapi-dom": ["Walking, parsing and serializing documents; size and visibility observers", "Recorrer, analizar y serializar documentos; observadores de tamaño y visibilidad"],
       "webapi-audio": ["Web Audio for scripts", "Web Audio para los scripts"],
       "webapi-host": ["The contract between the APIs and whoever embeds them", "El contrato entre las APIs y quien las aloja"],
@@ -180,6 +183,8 @@ export const parts: { id: string; title: Both; text: Both; crates: Record<string
       "sys-ffi": ["The raw calls the others share", "Las llamadas básicas que comparten las demás"],
       arch: ["Processor instructions", "Instrucciones del procesador"],
       "sys-capture": ["Camera and microphone", "Cámara y micrófono"],
+      "sys-devices": ["Voices, location, sensors, gamepads and passkeys", "Voces, ubicación, sensores, mandos y llaves de acceso"],
+      "sys-jail": ["Locks up the processes that run pages on Linux", "Encierra en Linux los procesos que ejecutan páginas"],
     },
   },
 ];

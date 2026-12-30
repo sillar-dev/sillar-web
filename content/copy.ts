@@ -1,4 +1,5 @@
 export const REPO = "https://github.com/sillar-dev/Sillar";
+export const DOWNLOAD = `${REPO}/releases/latest`;
 export const CONTACT = "support@sillar.dev";
 
 export type Copy = {
@@ -10,7 +11,8 @@ export type Copy = {
   heading: string;
   intro: string;
   source: string;
-  buildIt: string;
+  download: string;
+  downloadNote: string;
   lines: string;
   ofTotal: string;
   readCode: string;
@@ -24,6 +26,7 @@ export type Copy = {
   state: { heading: string; text: string; works: string; worksItems: [string, string][]; missing: string; missingItems: [string, string][] };
   how: { heading: string; paragraphs: string[]; name: string };
   privacy: { heading: string; items: [string, string][] };
+  agents: { heading: string; text: string };
   build: { heading: string; text: string; needs: string };
   footer: { license: string; site: string; contact: string };
 };
@@ -37,7 +40,8 @@ export const en: Copy = {
   heading: "A web browser written from scratch in Rust",
   intro: "Its own HTML, CSS and JavaScript engines, its own networking, graphics and interface. Not a Chromium shell, and not one third-party crate. It is early: it opens real websites, but it is not ready for daily use.",
   source: "Source on GitHub",
-  buildIt: "Build it yourself",
+  download: "Download",
+  downloadNote: "For Windows 11, and a preview for Linux. It is not digitally signed yet, so Windows will warn you when you open it.",
   lines: "lines",
   ofTotal: "of the total",
   readCode: "Read its code",
@@ -69,10 +73,11 @@ export const en: Copy = {
     ],
     missing: "Not yet",
     missingItems: [
-      ["Other systems", "It runs on Windows 11. Linux is in progress."],
+      ["Linux", "There is a preview, for Wayland. It does not check whether a certificate has been revoked, and has no WebGL or H.264 video."],
       ["Speed in heavy apps", "JavaScript is interpreted, with no JIT, so large web apps are slower than in Chrome."],
       ["Protected video", "No DRM, so no Netflix."],
-      ["Calls, extensions and screen readers", "No video calls, no extensions and no accessibility tree."],
+      ["Calls and extensions", "No video calls and no extensions."],
+      ["Screen readers", "They can read the window but not the page yet, and nobody has tried it with a real one."],
       ["Full independence from Windows", "It still decodes H.264, HEVC and AAC, handles TLS and certificates, and compiles shaders for us."],
     ],
   },
@@ -87,17 +92,21 @@ export const en: Copy = {
   privacy: {
     heading: "Private by default",
     items: [
-      ["No telemetry", "The browser does not report what you do to us or to anyone else."],
+      ["No telemetry", "The browser does not report what you do to us or to anyone else. Once a day it asks GitHub whether there is a new version, with nothing that identifies you, and you can turn that off."],
       ["Third-party cookies blocked", "From the first run, with nothing to configure."],
       ["Each site in its own process", "Pages run inside a sandbox, apart from each other and from your files."],
     ],
   },
+  agents: {
+    heading: "For AI agents and scripts",
+    text: "Sillar runs without a window, to capture a page or read its text, and has an MCP server so a model can use it. Each run gets a temporary profile that is deleted at the end.",
+  },
   build: {
     heading: "Build it yourself",
-    text: "There is no download yet. For now, Sillar is for people who are happy to compile it.",
+    text: "The whole browser compiles from its repository. There is nothing else to fetch.",
     needs: "You need Windows 11, stable Rust and the Visual Studio Build Tools.",
   },
-  footer: { license: "Free software under the GNU GPL, version 3.", site: "This site sets no cookies and loads nothing from other sites.", contact: "Questions, or a security problem to report in private:" },
+  footer: { license: "Free software under the Mozilla Public License 2.0.", site: "This site sets no cookies and loads nothing from other sites.", contact: "Questions, or a security problem to report in private:" },
 };
 
 export const es: Copy = {
@@ -109,7 +118,8 @@ export const es: Copy = {
   heading: "Un navegador web escrito desde cero en Rust",
   intro: "Motores propios de HTML, CSS y JavaScript; red, gráficos e interfaz propios. No es Chromium con otra cara, y no usa ni una biblioteca de terceros. Está en una fase temprana: abre webs reales, pero no está listo para el día a día.",
   source: "Código en GitHub",
-  buildIt: "Compílalo tú",
+  download: "Descargar",
+  downloadNote: "Para Windows 11, y una versión preliminar para Linux. Aún no lleva firma digital, así que Windows avisará al abrirlo.",
   lines: "líneas",
   ofTotal: "del total",
   readCode: "Ver su código",
@@ -141,10 +151,11 @@ export const es: Copy = {
     ],
     missing: "Todavía no",
     missingItems: [
-      ["Otros sistemas", "Funciona en Windows 11. Linux está en marcha."],
+      ["Linux", "Hay una versión preliminar, para Wayland. No comprueba si un certificado ha sido revocado, y no tiene WebGL ni vídeo H.264."],
       ["Velocidad en webs pesadas", "JavaScript se interpreta, sin JIT: las aplicaciones grandes van más lentas que en Chrome."],
       ["Vídeo protegido", "No hay DRM, así que no hay Netflix."],
-      ["Llamadas, extensiones y lectores de pantalla", "Sin videollamadas, sin extensiones y sin árbol de accesibilidad."],
+      ["Llamadas y extensiones", "Sin videollamadas y sin extensiones."],
+      ["Lectores de pantalla", "Leen la ventana, pero todavía no la página, y nadie lo ha probado con uno real."],
       ["Independencia total de Windows", "Aún decodifica H.264, HEVC y AAC, se ocupa de TLS y los certificados, y compila los shaders."],
     ],
   },
@@ -159,15 +170,19 @@ export const es: Copy = {
   privacy: {
     heading: "Privado de serie",
     items: [
-      ["Sin telemetría", "El navegador no cuenta lo que haces, ni a nosotros ni a nadie."],
+      ["Sin telemetría", "El navegador no cuenta lo que haces, ni a nosotros ni a nadie. Una vez al día pregunta a GitHub si hay versión nueva, sin nada que te identifique, y se puede apagar."],
       ["Cookies de terceros bloqueadas", "Desde el primer arranque, sin configurar nada."],
       ["Cada sitio en su proceso", "Las páginas corren aisladas entre sí y de tus archivos."],
     ],
   },
+  agents: {
+    heading: "Para agentes de IA y scripts",
+    text: "Sillar funciona sin ventana, para capturar una página o leer su texto, y trae un servidor MCP para que lo use un modelo. Cada vez usa un perfil temporal que se borra al terminar.",
+  },
   build: {
     heading: "Compílalo tú",
-    text: "Todavía no hay descarga. De momento, Sillar es para quien no tenga problema en compilarlo.",
+    text: "El navegador entero se compila desde su repositorio. No hay que descargar nada más.",
     needs: "Hacen falta Windows 11, Rust estable y las Visual Studio Build Tools.",
   },
-  footer: { license: "Software libre con licencia GNU GPL, versión 3.", site: "Esta web no usa cookies ni carga nada de otros sitios.", contact: "Dudas, o avisos privados de un fallo de seguridad:" },
+  footer: { license: "Software libre con licencia Mozilla Public License 2.0.", site: "Esta web no usa cookies ni carga nada de otros sitios.", contact: "Dudas, o avisos privados de un fallo de seguridad:" },
 };

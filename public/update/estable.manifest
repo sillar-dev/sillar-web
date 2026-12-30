@@ -1,0 +1,17 @@
+sillar-firmado 1
+autorizacion A 1 1cb999e37fdb81b044e358cd218f46cd773f439be616db482130a0a5a9302bd1 6a3ff656fb6c13ad522248667fd6e9d1abd553b685b871f925e21b0dc58f282419f22c291e0e7dff60d247db25122e930f96447d9a28b56dd047b76c11329c08
+firma ed25519 190c05302c3ec5f203673c70bf58db3b80fa6935c455564ab5246f0da3befe2fa048fbd8284904335246564438ff1045b32e49c5f25101f7c103c0a58428440c
+---
+producto sillar
+canal estable
+serie 1
+emitido 1798620364
+caduca 1803804364
+version 0.1.0
+publicado 1798620364
+windows-min 10.0.22000
+rampa-horas 72
+urgente no
+detenido no
+notas https://github.com/sillar-dev/Sillar/releases/tag/v0.1.0
+artefacto windows-x64 38705149 2c87931eb93cb36fb81e37b0b1490e4c4db2f05fd793fdb811ecfa690f87af15 https://github.com/sillar-dev/Sillar/releases/download/v0.1.0/sillar-setup-v0.1.0-windows-x64.exe

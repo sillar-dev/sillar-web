@@ -1,4 +1,4 @@
-import { CONTACT, REPO, type Copy } from "../content/copy";
+import { CONTACT, DOWNLOAD, REPO, type Copy } from "../content/copy";
 import { Wall, commit, crates, date, total } from "./wall";
 
 function List({ items }: { items: [string, string][] }) {
@@ -31,7 +31,8 @@ export function Home({ copy }: { copy: Copy }) {
         <div className="band hero">
           <h1>{copy.heading}</h1>
           <p>{copy.intro}</p>
-          <p className="actions"><a className="button" href={REPO}>{copy.source}</a><a className="button plain" href="#build">{copy.buildIt}</a></p>
+          <p className="actions"><a className="button" href={DOWNLOAD}>{copy.download}</a><a className="button plain" href={REPO}>{copy.source}</a></p>
+          <p className="small">{copy.downloadNote}</p>
         </div>
         <Wall copy={copy} />
       </header>
@@ -67,6 +68,13 @@ export function Home({ copy }: { copy: Copy }) {
         <section className="band" id="privacy">
           <h2>{copy.privacy.heading}</h2>
           <div className="three"><List items={copy.privacy.items} /></div>
+        </section>
+        <section className="band build" id="agents">
+          <h2>{copy.agents.heading}</h2>
+          <div className="two">
+            <p>{copy.agents.text}</p>
+            <pre><code>{"sillar --headless --screenshot=page.png https://example.com\nsillar --headless --dump-text https://example.com\nsillar mcp"}</code></pre>
+          </div>
         </section>
         <section className="band build" id="build">
           <h2>{copy.build.heading}</h2>

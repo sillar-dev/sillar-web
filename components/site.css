@@ -30,6 +30,7 @@ nav a:hover { text-decoration: underline; }
 .brand { display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 800; margin-inline-end: auto; }
 .hero { display: grid; gap: 22px; padding-block: clamp(20px, 4vw, 52px) 0; }
 .hero p { max-width: 58ch; font-size: 20px; }
+.hero p.small { font-size: 16px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 4px; }
 .button { display: inline-block; padding: 11px 20px; border-radius: 4px; background: var(--ink); color: var(--paper); border: 2px solid var(--ink); font-weight: 700; text-decoration: none; }
 .plain { background: none; color: var(--ink); }
